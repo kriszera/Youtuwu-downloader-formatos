@@ -17,8 +17,24 @@ if "%URL%"=="" (
 )
 
 echo.
-echo Descargando tu video espere lol ...
-yt-dlp -f "bv*+ba/b" --merge-output-format mp4 -o "%%(title)s [%%(id)s].%%(ext)s" "%URL%"
+echo Selecciona el formato de descarga:
+echo 1. MP4 (video)
+echo 2. MP3 (audio)
+set /p "FORMAT=Elige 1 o 2: "
+
+if "%FORMAT%"=="1" (
+    echo.
+    echo Descargando video en MP4, espera...
+    yt-dlp -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 -o "%%(title)s [%%(id)s].%%(ext)s" "%URL%"
+) else if "%FORMAT%"=="2" (
+    echo.
+    echo Descargando audio en MP3, espera...
+    yt-dlp -x --audio-format mp3 --audio-quality 0 -o "%%(title)s [%%(id)s].%%(ext)s" "%URL%"
+) else (
+    echo Opcion no valida. Debes elegir 1 para MP4 o 2 para MP3.
+    pause
+    exit /b 1
+)
 
 echo.
 if errorlevel 1 (
